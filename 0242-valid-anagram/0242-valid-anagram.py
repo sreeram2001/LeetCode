@@ -1,26 +1,17 @@
 class Solution:
     def isAnagram(self, s: str, t: str) -> bool:
-        mp = {}
-
+        
         if len(s) != len(t):
             return False
-
-        for i in s:
-            if i in mp:
-                mp[i] += 1
-            else:
-                mp[i] = 1
         
-        for c in t:
-            if c not in mp:
-                return False
-            else:
-                mp[c] -= 1
-                if mp[c] == 0:
-                    mp.pop(c)
+        freqS = {}
+        for i in s:
+            freqS[i] = freqS.get(i, 0) + 1
 
-        if len(mp) > 0:
-            return False
+        for j in t:
+            freq = freqS.get(j, 0)
+            if freq == 0:
+                return False
+            freqS[j] -= 1
 
         return True
-    
