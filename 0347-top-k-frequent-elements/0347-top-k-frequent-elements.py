@@ -1,17 +1,22 @@
 class Solution:
-    def topKFrequent(self, nums: List[int], k: int) -> List[int]:
-        dict = {}
+    def topKFrequent(self, nums: list[int], k: int) -> list[int]:
+        freq = {}
         op = []
 
         for i in nums:
-            dict[i] = dict.get(i, 0) + 1
-        sortedDict = sorted(dict.items(), key = lambda x : x[1], reverse = True)
+            freq[i] = freq.get(i, 0) + 1
 
-        for i in sortedDict:
+        sortFreq = dict(sorted (freq.items(), key=lambda item : item[1], reverse = True) )
+        
+        for i in sortFreq:
+            op.append(i)
+            k -= 1
+            
             if k == 0:
                 break
 
-            op.append(i[0])
-            k -= 1
-
         return op
+
+
+        
+        
