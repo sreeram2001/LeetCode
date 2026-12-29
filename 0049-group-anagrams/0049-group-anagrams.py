@@ -1,19 +1,19 @@
 class Solution:
-    def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
+    def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
 
-        dictt = {}
+        freq = {}
 
-        for i in strs:
-            ss = "".join(sorted(i))
-            if ss in dictt:
-                dictt[ss].append(i)
+        for s in strs:
+            sort_s = "".join(sorted(s))
+
+            if sort_s in freq:
+                freq[sort_s].append(s)
             else:
-                dictt[ss] = [i]
-
-        op = []
-        for i in dictt:
-            op.append(dictt[i])
-        return op
+                freq[sort_s] = [s]
         
-
+        op = []
+        for i in freq:
+            op.append(freq[i])
+        
+        return op
         
