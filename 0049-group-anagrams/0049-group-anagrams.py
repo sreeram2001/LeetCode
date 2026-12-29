@@ -1,19 +1,14 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
 
-        freq = {}
+        groups = defaultdict(list)
 
         for s in strs:
-            sort_s = "".join(sorted(s))
+            counter = [0]*26
 
-            if sort_s in freq:
-                freq[sort_s].append(s)
-            else:
-                freq[sort_s] = [s]
+            for char in s:
+                counter[ord(char) - ord("a")] += 1
+            
+            groups[ tuple(counter) ].append(s)
         
-        op = []
-        for i in freq:
-            op.append(freq[i])
-        
-        return op
-        
+        return list(groups.values())
