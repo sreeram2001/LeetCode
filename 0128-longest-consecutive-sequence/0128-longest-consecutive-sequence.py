@@ -1,24 +1,28 @@
 class Solution:
     def longestConsecutive(self, nums: List[int]) -> int:
-        
-        numbers = set()
+        if not nums:
+            return 0
 
-        for i in nums:
-            numbers.add(i)
+        myset = set(nums)
+        maxStreak = 0
 
-        largest = 0
-        for i in numbers:
-            if i-1 not in numbers:
-                currNum = i
-                currCount = 1
+        for m in myset:
+            #check if streak starts from here, no previous element before ths
+            if (m-1) not in myset:
+                streak = 1
+                currNum = m
 
-                while currNum+1 in numbers:
-                    currCount += 1
+                #loop until consecutive
+                while (currNum+1) in myset:
                     currNum += 1
+                    streak += 1
 
-                largest = max(currCount, largest)
+                maxStreak = max(maxStreak, streak)
 
-        return largest
+        return maxStreak
 
+    
+        
+        
 
         
