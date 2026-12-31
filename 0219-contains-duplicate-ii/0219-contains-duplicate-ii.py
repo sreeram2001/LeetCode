@@ -1,22 +1,15 @@
 class Solution:
-    def containsNearbyDuplicate(self, nums: List[int], k: int) -> bool:
-        dict = {}
-        
-        #initial window 0 to k
-        for i in range(len(nums)):
+    def containsNearbyDuplicate(self, nums: list[int], k: int) -> bool:
+        freq = {}
 
-            if nums[i] in dict:
-                if i - dict[nums[i]] <= k:
+        for j in range(0, len(nums)):
+            if nums[j] in freq:
+                if j - freq[nums[j]] <= k:
                     return True
-
-            dict[nums[i]] = i
-
+            
+            freq[nums[j]] = j
+        
         return False
 
+        
 
-            
-
-
-            
-            
-              
